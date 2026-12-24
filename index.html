@@ -51,9 +51,71 @@
  .composer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 
+
+.intro-view,.loading-view{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 20%,#123d2e 0,transparent 48%),#070d0b;display:grid;place-items:center;padding:24px}
+.intro-card{width:min(520px,100%);text-align:center;padding:38px 28px;border:1px solid #315143;border-radius:30px;background:linear-gradient(160deg,#10201aee,#0a110fee);box-shadow:0 30px 100px #0009;animation:riseIn .8s cubic-bezier(.2,.8,.2,1) both}
+.gem{width:88px;height:88px;margin:0 auto 24px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 10px 24px #00d39a55);animation:gemFloat 4s ease-in-out infinite}
+.gem:before{content:"";position:absolute;inset:10px;transform:rotate(45deg);border-radius:18px;background:linear-gradient(145deg,#c7ffe6 0%,#00d39a 36%,#07543e 100%);box-shadow:inset 0 1px 2px #fff9,0 0 35px #00d39a44}
+.gem svg{position:relative;z-index:1;width:42px;height:42px;fill:none;stroke:#062217;stroke-width:1.8}
+.intro-kicker{font:700 11px Inter,sans-serif;letter-spacing:5px;color:#75e8b8}
+.intro-card h1{font-size:clamp(27px,6vw,38px);margin:14px 0 10px}
+.intro-card p{color:#a7bdb3;line-height:2;font-size:13px;max-width:390px;margin:0 auto 24px}
+.intro-enter{border:0;border-radius:14px;padding:14px 26px;background:linear-gradient(120deg,#9bf3c9,#00bd88);color:#062217;font-weight:800;min-width:190px;min-height:46px}
+.loading-view{z-index:110;gap:18px;align-content:center;text-align:center}
+.loading-gem{width:58px;height:58px;border:1px solid #43866a;transform:rotate(45deg);border-radius:15px;display:grid;place-items:center;animation:gemPulse 1.15s ease-in-out infinite}
+.loading-gem:after{content:"";width:24px;height:24px;background:#00d39a;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.loading-view p{color:#b4d2c4;font-size:12px;letter-spacing:2px;font-family:Inter,Vazirmatn,sans-serif}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes gemPulse{0%,100%{transform:rotate(45deg) scale(.92);opacity:.7}50%{transform:rotate(225deg) scale(1.05);opacity:1}}
+.auth-card{border-radius:28px;padding:30px;background:linear-gradient(160deg,#10201a,#0a110f);border-color:#315143}
+.auth-card .brand{justify-content:center;flex-direction:column;gap:9px;text-align:center}
+.auth-card .brand .mark{display:none}
+.auth-card .brand:before{content:"";width:52px;height:52px;border-radius:15px;transform:rotate(45deg);background:linear-gradient(145deg,#c7ffe6,#00d39a 45%,#07543e);box-shadow:0 0 30px #00d39a55}
+.auth-card .brand strong{font:800 21px Inter,sans-serif;letter-spacing:4px}
+.auth-card .brand small{font:600 9px Inter,sans-serif;letter-spacing:3px}
+.auth-card h1{text-align:center;font-size:24px;margin-top:8px}
+.auth-card #authHint{text-align:center;margin-bottom:20px}
+.field input{min-height:48px}
+.chat-brand{height:66px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0d1814,#10231a 55%,#0d1814)}
+.chat-brand-gem{width:34px;height:34px;position:relative;display:grid;place-items:center;flex:none;filter:drop-shadow(0 0 10px #00d39a66);animation:gemFloat 5s ease-in-out infinite}
+.chat-brand-gem:before{content:"";position:absolute;inset:4px;transform:rotate(45deg);border-radius:8px;background:linear-gradient(145deg,#d2ffeb,#00d39a 55%,#07543e)}
+.chat-brand-gem span{z-index:1;color:#052116;font:900 15px Inter,sans-serif}
+.chat-brand-copy{display:flex;align-items:baseline;gap:9px}
+.chat-brand-copy strong{font:800 15px Inter,sans-serif;letter-spacing:2.5px}
+.chat-brand-copy em{font:700 10px Inter,sans-serif;letter-spacing:4px;color:#74e9b7;font-style:normal}
+.chat-brand-caption{margin-inline-start:auto;color:#6e8d7f;font:500 9px Inter,sans-serif;letter-spacing:1.5px}
+.conversation-tools{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line);background:#0b1411}
+.tool-chip{border:1px solid #315343;background:#12231b;color:#bdebd2;border-radius:11px;padding:7px 12px;font-size:11px;min-height:38px}
+.right-create{padding:0 10px 9px}
+.right-create .btn{width:100%;font-size:11px}
+.profile-bio{font-size:10px;color:#91a69e;line-height:1.8;margin-top:4px}
+.dialog-shell{width:min(460px,calc(100vw - 28px));max-height:85dvh;overflow:auto;border:1px solid #345746;border-radius:22px;padding:22px;background:#0d1713;color:var(--text);box-shadow:0 24px 80px #000b}
+.dialog-shell::backdrop{background:#020806bb;backdrop-filter:blur(8px)}
+.dialog-shell h2{font-size:19px;margin:0 0 8px}
+.dialog-shell p{color:var(--muted);font-size:11px;line-height:1.8}
+.dialog-shell input,.dialog-shell textarea{width:100%;background:#111e18;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);margin:6px 0 12px;outline:none}
+.dialog-shell label{font-size:11px;color:#c5d5ce}
+.dialog-actions{display:flex;gap:8px;margin-top:12px}
+.dialog-actions>*{flex:1}
+.poll-bubble{min-width:min(300px,80vw)}
+.poll-options{display:grid;gap:6px;margin-top:10px}
+.poll-choice{border:1px solid #3c7258;background:#10291e;color:#d9f7e6;border-radius:10px;padding:9px 12px;text-align:right;min-height:40px}
+.poll-choice:disabled{opacity:.7}
+.poll-note{display:block;color:#9eb8ac;font-size:9px;margin-top:8px}
+.option-list{display:grid;gap:6px;margin:8px 0}
+.option-list label{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid var(--line);border-radius:10px}
+.option-list input{width:auto;margin:0}
+.nav-item{min-height:44px}
+@media(max-width:760px){.chat-brand{height:58px;padding:0 14px}.chat-brand-caption{display:none}.conversation-tools{padding:7px 10px}.intro-card{padding:30px 20px}}
+body.light-mode{--bg:#edf4ef;--panel:#fff;--line:#d5e2da;--text:#14231b;--muted:#62766b;color:var(--text);background:#edf4ef}
+body.light-mode .main,body.light-mode .left-panel,body.light-mode .right-panel{background:#fff}
+body.light-mode .chat{background:#f4f8f5}
+body.light-mode .top,body.light-mode .composer,body.light-mode .chat-brand{background:#fff}
+
 </style></head>
 <body>
-<section id="authView" class="auth-wrap"><div class="auth-card">
+<section id="introView" class="intro-view"><div class="intro-card"><div class="gem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 17 15 7h18l8 10-17 24L7 17Z"/><path d="M7 17h34M15 7l9 34L33 7M15 7l-8 10m26-10 8 10"/></svg></div><div class="intro-kicker">PRIVATE · FAST · CONNECTED</div><h1>به KROVEX خوش آمدید</h1><p>فضای گفت‌وگوی شما؛ ساده، امن و یکپارچه. پیام‌ها، گروه‌ها و کانال‌ها در یک محیط منظم و روان.</p><button class="intro-enter" id="introEnter" type="button">ورود به KROVEX</button></div></section><section id="loadingView" class="loading-view hidden"><div class="loading-gem"></div><p>PREPARING YOUR SPACE</p></section><section id="authView" class="auth-wrap hidden"><div class="auth-card">
 <div class="brand"><div class="mark">K</div><div><strong>KROVEX</strong><small>REAL CHAT · PRIVATE PREVIEW</small></div></div>
 <h1 id="authTitle">ورود به KROVEX</h1><p class="muted" id="authHint">با نام کاربری یا ایمیل و رمز عبور حساب خود وارد شوید. برای آزمایش دوحسابی، حساب دوم را در مرورگر یا دستگاه جداگانه باز کنید.</p>
 <form id="authForm">
@@ -80,7 +142,7 @@
  <div id="panelNotice">این پنل از صفحهٔ چت جداست. گزینه‌هایی که هنوز پیاده‌سازی نشده‌اند، به‌عنوان قابلیت فعال نمایش داده نمی‌شوند.</div>
  <div class="panel-note">KROVEX · فضای اصلی گفتگو همیشه در مرکز باقی می‌ماند.</div>
 </aside>
-<main class="main">
+<main class="main"><div class="chat-brand"><div class="chat-brand-gem"><span>K</span></div><div class="chat-brand-copy"><strong>KROVEX</strong><em>CHAT</em></div><div class="chat-brand-caption">YOUR PRIVATE SPACE</div></div>
  <header class="top">
   <div class="avatar" id="roomAvatar">K</div>
   <div><b id="roomTitle">گفتگو را انتخاب کن</b><small id="roomSub" class="status">برای شروع، یک گفتگو یا مخاطب را انتخاب کن.</small></div>
@@ -91,25 +153,30 @@
   </div>
   <span class="tag">LIVE</span>
  </header>
+ <div class="conversation-tools hidden" id="conversationTools"><button class="tool-chip" id="pollActionBtn" type="button">▤ ایجاد نظرسنجی</button></div>
  <div id="chat" class="chat"><div class="empty">به KROVEX خوش آمدی<br>یک گفتگو را از پنل سمت راست انتخاب کن.</div></div>
  <form class="composer" id="sendForm"><input id="message" autocomplete="off" maxlength="10000" placeholder="پیام خود را بنویسید…" aria-label="متن پیام" disabled><button id="sendBtn" class="btn primary" type="submit" disabled>ارسال</button></form>
  <div id="connection">در انتظار اتصال امن…</div>
 </main>
 <aside class="right-panel" id="rightPanel">
  <div class="panel-head"><strong>حساب و گفتگوها</strong><small>پروفایل · مخاطبان · کانال‌ها</small></div>
- <div class="right-profile"><div class="avatar" id="myAvatar">K</div><div class="who"><b id="myName">کاربر</b><small id="myHandle"></small></div><span class="tag">آنلاین</span></div>
+ <div class="right-profile"><div class="avatar" id="myAvatar">K</div><div class="who"><b id="myName">کاربر</b><small id="myHandle"></small><div class="profile-bio" id="myBio">به KROVEX خوش آمدید</div></div><button class="btn" id="editProfileBtn" type="button" aria-label="ویرایش پروفایل">✎</button></div>
  <div class="list-tabs" role="tablist" aria-label="بخش‌های گفتگو">
   <button class="active" type="button" data-list-tab="chats">چت‌ها</button>
   <button type="button" data-list-tab="contacts">مخاطبان</button>
   <button type="button" data-list-tab="groups">گروه‌ها</button>
   <button type="button" data-list-tab="channels">کانال‌ها</button>
  </div>
+ <div class="right-create hidden" id="rightCreateWrap"><button class="btn primary" id="rightCreateBtn" type="button">＋ ایجاد گروه</button></div>
  <input class="search" id="userSearch" placeholder="جست‌وجو…" aria-label="جست‌وجوی افراد و گفتگوها">
  <div class="section"><span id="listHeading">گفتگوهای من</span><button class="linkbtn" id="refreshBtn">بازخوانی</button></div>
  <div class="list" id="rooms"></div><div class="list hidden" id="people"></div>
  <div class="right-footer"><button class="btn" id="logoutBtn">خروج از حساب</button><button class="btn" id="reloadBtn">بازنشانی</button></div>
 </aside>
 </div>
+<dialog class="dialog-shell" id="createDialog"><form id="createConversationForm"><h2 id="createDialogTitle">ایجاد گروه</h2><p id="createDialogHint">یک نام برای فضای جدید انتخاب کنید.</p><label for="newConversationTitle">نام</label><input id="newConversationTitle" maxlength="120" required placeholder="نام گروه یا کانال"><div class="dialog-actions"><button class="btn" type="button" id="cancelCreateDialog">انصراف</button><button class="btn primary" type="submit" id="confirmCreateConversation">ایجاد</button></div><div id="createFeedback" class="muted" aria-live="polite"></div></form></dialog>
+<dialog class="dialog-shell" id="pollDialog"><form id="pollForm"><h2>ایجاد نظرسنجی</h2><p>نظرسنجی در همین گفت‌وگو ثبت و برای اعضا نمایش داده می‌شود.</p><label for="pollQuestion">پرسش</label><input id="pollQuestion" maxlength="500" required placeholder="سؤال نظرسنجی"><label>گزینه‌ها</label><input class="poll-option" maxlength="200" required placeholder="گزینه اول"><input class="poll-option" maxlength="200" required placeholder="گزینه دوم"><input class="poll-option" maxlength="200" placeholder="گزینه سوم (اختیاری)"><input class="poll-option" maxlength="200" placeholder="گزینه چهارم (اختیاری)"><div class="option-list"><label><input id="pollMultiple" type="checkbox"> امکان انتخاب چند گزینه</label><label><input id="pollAnonymous" type="checkbox" checked> رأی‌گیری ناشناس</label></div><div class="dialog-actions"><button class="btn" type="button" id="cancelPollDialog">انصراف</button><button class="btn primary" type="submit" id="submitPoll">ثبت نظرسنجی</button></div><div id="pollFeedback" class="muted" aria-live="polite"></div></form></dialog>
+<dialog class="dialog-shell" id="profileDialog"><form id="profileForm"><h2>پروفایل من</h2><p>نام نمایشی و بیوی حساب خود را ویرایش کنید.</p><label for="profileName">نام نمایشی</label><input id="profileName" maxlength="60" required><label for="profileBio">بیو</label><textarea id="profileBio" maxlength="500" rows="3" placeholder="درباره خودتان بنویسید"></textarea><div class="dialog-actions"><button class="btn" type="button" id="cancelProfileDialog">انصراف</button><button class="btn primary" type="submit" id="saveProfile">ذخیره تغییرات</button></div><div id="profileFeedback" class="muted" aria-live="polite"></div></form></dialog>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL = 'https://idptmiyntxcleikqtswp.supabase.co';
