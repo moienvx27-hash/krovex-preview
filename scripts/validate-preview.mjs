@@ -47,6 +47,25 @@ else pass('Session restoration and auth-state listener');
 if (!html.includes("try{await loadPeople()}catch(error){profiles=[];renderPeople();setConnectionError(new Error('فهرست مخاطبان بارگذاری نشد؛ گفت‌وگوهای قبلی همچنان قابل استفاده‌اند.'))}")) fail('Optional contact-list failure does not block app startup');
 else pass('Optional contact-list failure does not block app startup');
 
+
+if (!/^<!doctype html>/i.test(demoHtml.trimStart()) || !/<html[\\s>]/i.test(demoHtml) || !/<\\/html>/i.test(demoHtml)) fail('Design preview HTML document wrapper');
+else pass('Design preview HTML document wrapper');
+
+if (/supabase|createClient|service_role|SUPABASE_SERVICE_ROLE_KEY/i.test(demoHtml)) fail('Design preview has no backend or Supabase integration');
+else pass('Design preview is isolated from Supabase');
+
+if (!demoHtml.includes('id="demoSend"') || !demoHtml.includes("getElementById('demoSend').addEventListener('submit'")) fail('Design preview local demo message interaction');
+else pass('Design preview local demo message interaction');
+
+if (!demoHtml.includes('data-view="chats"') || !demoHtml.includes("addEventListener('click',()=>go(b.dataset.view))")) fail('Design preview navigation interaction');
+else pass('Design preview navigation interaction');
+
+if (!demoHtml.includes("document.getElementById('themeBtn').addEventListener('click'")) fail('Design preview theme interaction');
+else pass('Design preview theme interaction');
+
+if (/\\.innerHTML\\s*=|document\\.write\\s*\\(|\\beval\\s*\\(|new Function\\s*\\(/.test(demoHtml)) fail('Design preview has no unsafe HTML/eval sinks');
+else pass('Design preview has no obvious unsafe HTML/eval sinks');
+
 if (errors.length) {
   console.error('\nVALIDATION FAILED');
   for (const error of errors) console.error('FAIL  ' + error);
