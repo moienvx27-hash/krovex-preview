@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+const demoHtml = readFileSync(new URL('../design-preview.html', import.meta.url), 'utf8');
 const errors = [];
 const pass = (name) => console.log('PASS  ' + name);
 const fail = (name, detail) => errors.push(name + (detail ? ': ' + detail : ''));
