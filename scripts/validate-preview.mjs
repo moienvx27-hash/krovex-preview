@@ -42,6 +42,9 @@ else pass('Conversation-switch stale response guard');
 if (!html.includes('supabase.auth.getSession()') || !html.includes('supabase.auth.onAuthStateChange')) fail('Session restoration and auth-state listener');
 else pass('Session restoration and auth-state listener');
 
+if (!html.includes("try{await loadPeople()}catch(error){profiles=[];renderPeople();setConnectionError(new Error('فهرست مخاطبان بارگذاری نشد؛ گفت‌وگوهای قبلی همچنان قابل استفاده‌اند.'))}")) fail('Optional contact-list failure does not block app startup');
+else pass('Optional contact-list failure does not block app startup');
+
 if (errors.length) {
   console.error('\nVALIDATION FAILED');
   for (const error of errors) console.error('FAIL  ' + error);
