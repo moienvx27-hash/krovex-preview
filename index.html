@@ -136,7 +136,7 @@ body.light-mode .top,body.light-mode .composer,body.light-mode .chat-brand{backg
   <button class="nav-item" type="button" id="themeToggle"><span class="nav-icon">◐</span>تغییر حالت روشن / تاریک</button>
   <button class="nav-item" type="button" id="leftProfileBtn"><span class="nav-icon">◇</span>ویرایش پروفایل و بیو</button>
  </nav>
- <div id="panelNotice">این پنل از صفحهٔ چت جداست. گزینه‌هایی که هنوز پیاده‌سازی نشده‌اند، به‌عنوان قابلیت فعال نمایش داده نمی‌شوند.</div>
+ <div id="panelNotice">ظاهر برنامه را از این پنل تنظیم کن؛ فضای گفت‌وگو در مرکز ثابت می‌ماند.</div>
  <div class="panel-note">KROVEX · فضای اصلی گفتگو همیشه در مرکز باقی می‌ماند.</div>
 </aside>
 <main class="main"><div class="chat-brand"><div class="chat-brand-gem"><span>K</span></div><div class="chat-brand-copy"><strong>KROVEX</strong><em>CHAT</em></div><div class="chat-brand-caption">YOUR PRIVATE SPACE</div></div>
@@ -198,7 +198,7 @@ $('userSearch').addEventListener('input',()=>{renderPeople();renderRooms()});
 $('mobilePeopleBtn').addEventListener('click',()=>$('rightPanel').classList.toggle('mobile-open'));
 $('mobileSettingsBtn').addEventListener('click',()=>$('leftPanel').classList.toggle('mobile-open'));
 document.querySelectorAll('[data-list-tab]').forEach(button=>button.addEventListener('click',()=>{activeListTab=button.dataset.listTab;document.querySelectorAll('[data-list-tab]').forEach(b=>b.classList.toggle('active',b===button));$('listHeading').textContent=({chats:'گفتگوهای من',contacts:'مخاطبان',groups:'گروه‌های من',channels:'کانال‌های من'})[activeListTab];$('userSearch').placeholder=activeListTab==='contacts'?'جست‌وجوی مخاطبان…':'جست‌وجوی گفتگوها…';renderRooms();if(activeListTab==='contacts')renderPeople()}));
-document.querySelectorAll('[data-panel-info]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b===button));$('panelNotice').textContent=button.dataset.panelInfo}));
+
 
 async function loadConversations(){const {data:memberships,error:memberError}=await supabase.from('conversation_members').select('conversation_id,role').eq('user_id',sessionUser.id);if(memberError)throw memberError;const ids=(memberships||[]).map(x=>x.conversation_id);if(!ids.length){conversations=[];renderRooms();return}const {data,error}=await supabase.from('conversations').select('id,kind,title,last_message_at,updated_at').in('id',ids).order('last_message_at',{ascending:false,nullsFirst:false});if(error)throw error;const {data:allMembers,error:membersError}=await supabase.from('conversation_members').select('conversation_id,user_id,role').in('conversation_id',ids);if(membersError)throw membersError;conversations=(data||[]).map(conv=>{const members=(allMembers||[]).filter(m=>m.conversation_id===conv.id);return {...conv,peer:profiles.find(p=>members.some(m=>m.user_id===p.id))||null,memberCount:members.length,myRole:members.find(m=>m.user_id===sessionUser.id)?.role||'member'}});renderRooms()}
 function conversationTitle(conv){if(conv.kind==='direct')return conv.peer?displayName(conv.peer):'گفتگوی خصوصی';return conv.title||(conv.kind==='channel'?'کانال بدون نام':'گروه بدون نام')}
