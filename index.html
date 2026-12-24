@@ -182,6 +182,46 @@ body.light-mode .chat{background-color:#f2f7f3}
 body.light-mode .empty{background:#fff;border-color:#dbe8df;color:#52675a}
 body.light-mode .item.active{background:#e2f5e9;border-right-color:#169b67}
 
+
+/* Login experience refresh */
+#authView.auth-wrap{width:100%;max-width:1120px;min-height:100vh;margin:0 auto;padding:clamp(20px,5vw,64px);display:grid;grid-template-columns:minmax(380px,470px) minmax(0,1fr);align-items:center;gap:clamp(34px,7vw,100px);background:transparent}
+#authView .auth-card{grid-column:1;grid-row:1;width:100%;position:relative;z-index:2;padding:clamp(26px,3.2vw,40px);border-radius:24px;background:linear-gradient(155deg,#102219 0%,#0b1711 72%);border:1px solid #2a503a;box-shadow:0 28px 90px #0007}
+#authView .auth-showcase{grid-column:2;grid-row:1;direction:rtl;max-width:500px;justify-self:center;position:relative;padding:12px 0}
+.auth-showcase:before{content:"";position:absolute;width:340px;height:340px;top:-35px;right:4%;border:1px solid #2b6043;border-radius:50%;opacity:.25;box-shadow:0 0 0 28px #1a51321c,0 0 0 58px #1a513214}
+.showcase-orbit{width:94px;height:94px;border:1px solid #3b805a;border-radius:26px;display:grid;place-items:center;transform:rotate(45deg);margin:0 0 38px;background:linear-gradient(145deg,#173e2b,#0d2017);box-shadow:0 0 55px #19d89522}
+.showcase-gem{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#d2ffeb,#25d99a 48%,#087448);color:#062217;font:900 28px Inter,sans-serif;transform:rotate(-45deg);box-shadow:inset 0 1px 2px #fff9}
+.showcase-kicker{font:700 10px Inter,sans-serif;letter-spacing:3px;color:#72e8b6;margin-bottom:16px}
+.auth-showcase h2{font-size:clamp(34px,4.5vw,54px);line-height:1.55;letter-spacing:-1px;margin:0 0 12px;font-weight:800}
+.auth-showcase h2 span{color:#52e0a6}
+.auth-showcase>p{max-width:430px;color:#a6bfb0;font-size:14px;line-height:2.2;margin:0 0 28px}
+.showcase-points{display:grid;gap:11px;max-width:420px}
+.showcase-points>div{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #234533;border-radius:12px;background:#0d1d15aa}
+.showcase-points b{font:700 11px Inter,sans-serif;color:#52e0a6;letter-spacing:1px}
+.showcase-points span{font-size:12px;color:#d4e7db}
+.showcase-foot{margin-top:34px;color:#638775;font:700 9px Inter,sans-serif;letter-spacing:3px}
+.showcase-foot i{font-style:normal;color:#37d99b;margin:0 8px}
+#authView .auth-card .brand{align-items:flex-start;flex-direction:row;justify-content:flex-start;text-align:right;margin-bottom:28px;gap:13px}
+#authView .auth-card .brand:before{content:none}
+#authView .auth-card .brand .mark{display:grid;width:44px;height:44px;border-radius:13px;font:900 22px Inter,sans-serif}
+#authView .auth-card .brand strong{font:800 19px Inter,sans-serif;letter-spacing:2px}
+#authView .auth-card .brand small{font:600 9px Inter,sans-serif;letter-spacing:1.8px}
+#authView .auth-card h1{text-align:right;font-size:24px;margin-bottom:7px}
+#authView .auth-card #authHint{text-align:right;font-size:12px;line-height:2;color:#9eb8a9;margin-bottom:24px}
+#authView .auth-card .field{margin:17px 0}
+#authView .auth-card .field span{font-size:12px;color:#d5e7db;margin-bottom:8px}
+#authView .auth-card .field input{height:52px;padding:0 15px;border-radius:12px;background:#091710;border-color:#294b37;transition:border-color .2s,box-shadow .2s}
+#authView .auth-card .field input:focus{border-color:#35d99a;box-shadow:0 0 0 3px #25d99a20}
+#authView .auth-card .btn.primary{height:50px;border-radius:12px;font-size:13px;box-shadow:0 8px 22px #00bd8825}
+#authView .auth-card .linkbtn{min-height:44px}
+#authView .auth-card>p.muted:last-child{border-top:1px solid #203b2c;padding-top:14px;margin-top:18px;font-size:10px;line-height:1.9}
+@media(max-width:820px){#authView.auth-wrap{max-width:520px;grid-template-columns:minmax(0,1fr);padding:18px;gap:0}#authView .auth-card{grid-column:1;grid-row:1}#authView .auth-showcase{display:none}}
+@media(max-width:420px){#authView.auth-wrap{padding:12px}#authView .auth-card{padding:24px 18px;border-radius:18px}#authView .auth-card h1{font-size:22px}}
+body.light-mode #authView .auth-card{background:#fff;border-color:#d4e4d8;box-shadow:0 20px 60px #193b2618}
+body.light-mode #authView .auth-card .field input{background:#f5faf6;border-color:#d4e4d8}
+body.light-mode #authView .auth-card #authHint,body.light-mode .auth-showcase>p{color:#536b5c}
+body.light-mode .showcase-points>div{background:#fff;border-color:#d7e6db}
+body.light-mode .showcase-points span{color:#263d30}
+
 </style></head>
 <body>
 <section id="introView" class="intro-view"><div class="intro-card"><div class="gem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 17 15 7h18l8 10-17 24L7 17Z"/><path d="M7 17h34M15 7l9 34L33 7M15 7l-8 10m26-10 8 10"/></svg></div><div class="intro-kicker">PRIVATE · FAST · CONNECTED</div><h1>به KROVEX خوش آمدید</h1><p>فضای گفت‌وگوی شما؛ ساده، منظم و یکپارچه. پیام‌ها، گروه‌ها و کانال‌ها در یک محیط آرام و روان.</p><button class="intro-enter" id="introEnter" type="button">ورود به KROVEX</button></div></section><section id="loadingView" class="loading-view hidden"><div class="loading-gem"></div><p>PREPARING YOUR SPACE</p></section><section id="authView" class="auth-wrap hidden"><div class="auth-card">
@@ -195,7 +235,7 @@ body.light-mode .item.active{background:#e2f5e9;border-right-color:#169b67}
 <button id="authSubmit" class="btn primary wide" type="submit">ورود امن</button></form>
 <button id="toggleAuth" class="linkbtn">ساخت حساب جدید</button><div id="authFeedback" aria-live="polite"></div>
 <p class="muted">این سایت به پروژه KROVEX متصل می‌شود. کلید عمومی اتصال در کد سایت است؛ رمز عبور و کلیدهای مدیریتی هرگز در سایت قرار نمی‌گیرند.</p>
-</div></section>
+</div><aside class="auth-showcase" aria-label="معرفی KROVEX"><div class="showcase-orbit"><div class="showcase-gem">K</div></div><div class="showcase-kicker">PRIVATE MESSAGING EXPERIENCE</div><h2>ارتباطاتت،<br><span>یک‌جا و امن‌تر.</span></h2><p>به فضای گفت‌وگوی KROVEX وارد شو؛ جایی برای گفتگوهای شخصی، گروه‌ها و کانال‌ها با تجربه‌ای ساده و منظم.</p><div class="showcase-points"><div><b>01</b><span>گفتگوهای مرتب و یکپارچه</span></div><div><b>02</b><span>ورود و ساخت حساب کاربری</span></div><div><b>03</b><span>تجربه سازگار با موبایل</span></div></div><div class="showcase-foot">KROVEX <i>·</i> YOUR PRIVATE SPACE</div></aside></section>
 <div id="appView" class="app hidden">
 <aside class="left-panel" id="leftPanel">
  <div class="panel-head"><div class="mark">K</div><div><strong>KROVEX</strong><small>مدیریت و تنظیمات</small></div></div>
