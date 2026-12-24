@@ -66,6 +66,13 @@ else pass('Design preview theme interaction');
 if (demoHtml.includes('.innerHTML =') || demoHtml.includes('document.write(') || demoHtml.includes('eval(') || demoHtml.includes('new Function(')) fail('Design preview has no unsafe HTML/eval sinks');
 else pass('Design preview has no obvious unsafe HTML/eval sinks');
 
+
+if (!demoHtml.includes("getElementById('createDemoGroup').addEventListener('click'")) fail('Offline demo group creation interaction');
+else pass('Offline demo group creation interaction');
+if (!demoHtml.includes("getElementById('createDemoChannel').addEventListener('click'")) fail('Offline demo channel creation interaction');
+else pass('Offline demo channel creation interaction');
+if (!demoHtml.includes("getElementById('createDemoPoll').addEventListener('click'")) fail('Offline demo poll creation and voting interaction');
+else pass('Offline demo poll creation and voting interaction');
 if (errors.length) {
   console.error('\nVALIDATION FAILED');
   for (const error of errors) console.error('FAIL  ' + error);
