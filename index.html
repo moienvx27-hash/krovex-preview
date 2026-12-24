@@ -114,6 +114,74 @@ body.light-mode .main,body.light-mode .left-panel,body.light-mode .right-panel{b
 body.light-mode .chat{background:#f4f8f5}
 body.light-mode .top,body.light-mode .composer,body.light-mode .chat-brand{background:#fff}
 
+
+/* KROVEX visual refresh: messenger-first, not stacked cards */
+:root{--bg:#07110e;--panel:#0d1915;--line:#1d352b;--text:#effaf4;--muted:#91aa9d;--green:#25d99a}
+body{background:#07110e;color:var(--text)}
+.app{grid-template-columns:248px minmax(340px,1fr) 330px;gap:0;padding:0;max-width:none;height:100dvh;background:#07110e}
+.left-panel,.right-panel,.main{border:0;border-radius:0;background:#0b1712}
+.left-panel{border-left:1px solid #1d352b}
+.right-panel{border-right:1px solid #1d352b}
+.main{background:#0d1915;position:relative}
+.panel-head,.brandbar,.chat-brand{background:#0b1712;border-color:#1d352b}
+.panel-head{min-height:76px;padding:18px 20px}
+.panel-head .mark{border-radius:12px;box-shadow:0 0 22px #19d89522}
+.nav-list{padding:14px 12px}
+.nav-item{font-size:13px;padding:12px 14px;border-radius:10px}
+.nav-item.active,.nav-item:hover{background:#153126;border-color:#245640}
+#panelNotice,.panel-note{margin:12px;background:#10231a;border:1px solid #244c38;border-radius:10px}
+.right-profile{padding:18px 16px}
+.list-tabs{padding:12px 12px 8px;gap:5px}
+.list-tabs button{font-size:11px;padding:9px 4px;background:#101f18;border-radius:8px}
+.list-tabs button.active{background:#174c34;color:#c5f8dc;border-color:#28794f}
+.right-panel .search{height:42px;background:#102019;border-color:#213d30;border-radius:10px;font-size:12px}
+.item{padding:13px 12px;border-radius:10px;border-bottom:1px solid #14291f}
+.item.active{background:#153426;border-color:transparent;border-right:3px solid #25d99a}
+.item .avatar{width:46px;height:46px;background:linear-gradient(145deg,#2c8a64,#174631);color:#eafff3}
+.item b{font-size:13px}
+.item p{font-size:11px}
+.chat-brand{height:62px;padding:0 22px}
+.top{min-height:76px;padding:12px 22px;background:#0e1d16;border-bottom:1px solid #1d352b}
+.top .avatar{width:44px;height:44px}
+.top b{font-size:14px}
+.top small{font-size:11px}
+.conversation-tools{padding:9px 22px;background:#0d1915;border-color:#1d352b}
+.tool-chip{background:#14271d;border-color:#28543c;border-radius:9px}
+.chat{padding:26px clamp(18px,5vw,72px);gap:14px;background-color:#0d1915;background-image:radial-gradient(#29463744 .7px,transparent .7px);background-size:22px 22px}
+.empty{max-width:380px;margin:auto;padding:28px 34px;border:1px solid #203b2e;border-radius:18px;background:#102019;color:#b8cdbf}
+.bubble{font-size:13px;max-width:min(70%,680px);padding:11px 16px;border-radius:16px 16px 5px 16px;background:#172a20;border-color:#244433;box-shadow:0 4px 14px #0002}
+.bubble.mine{background:#075c3d;border-color:#08744b;border-radius:16px 16px 16px 5px}
+.composer{padding:14px 22px;background:#0b1712;border-color:#1d352b;gap:10px}
+.composer input{height:48px;background:#14241b;border:1px solid #294435;border-radius:14px;padding:0 16px;font-size:13px}
+.composer .btn.primary{min-width:88px;border-radius:13px}
+#connection{padding:0 24px 12px;background:#0b1712;font-size:10px}
+.auth-wrap{background:radial-gradient(ellipse at 18% 50%,#12432e 0,transparent 35%),#07110e}
+.auth-card{width:min(470px,100%);padding:34px;background:#0d1b14;border:1px solid #244c37;border-radius:20px;box-shadow:0 22px 70px #0008}
+.auth-card .brand{margin-bottom:28px}
+.auth-card h1{font-size:25px}
+.auth-card #authHint{font-size:13px;line-height:2;color:#a6bfb0}
+.auth-card .field span{font-size:12px}
+.auth-card .field input{height:50px;background:#101f17;border-color:#284735;border-radius:10px}
+.auth-card .btn.primary{height:48px;border-radius:10px;background:#25d99a}
+.linkbtn{font-size:12px}
+.dialog-shell{background:#0e1c14;border-color:#2a523b}
+@media(max-width:1050px){.app{grid-template-columns:210px minmax(300px,1fr) 285px}}
+@media(max-width:760px){
+ .app{height:100dvh;min-height:0;padding:0}
+ .main{height:100dvh}
+ .left-panel,.right-panel{width:min(90vw,370px);background:#0b1712}
+ .top{min-height:66px;padding:9px 12px}
+ .chat{padding:16px 12px}
+ .composer{padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+ .conversation-tools{overflow-x:auto;white-space:nowrap}
+ .auth-wrap{padding:14px}
+ .auth-card{padding:26px 20px;border-radius:16px}
+}
+body.light-mode .left-panel,body.light-mode .right-panel,body.light-mode .main{background:#f8fbf8}
+body.light-mode .chat{background-color:#f2f7f3}
+body.light-mode .empty{background:#fff;border-color:#dbe8df;color:#52675a}
+body.light-mode .item.active{background:#e2f5e9;border-right-color:#169b67}
+
 </style></head>
 <body>
 <section id="introView" class="intro-view"><div class="intro-card"><div class="gem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 17 15 7h18l8 10-17 24L7 17Z"/><path d="M7 17h34M15 7l9 34L33 7M15 7l-8 10m26-10 8 10"/></svg></div><div class="intro-kicker">PRIVATE · FAST · CONNECTED</div><h1>به KROVEX خوش آمدید</h1><p>فضای گفت‌وگوی شما؛ ساده، منظم و یکپارچه. پیام‌ها، گروه‌ها و کانال‌ها در یک محیط آرام و روان.</p><button class="intro-enter" id="introEnter" type="button">ورود به KROVEX</button></div></section><section id="loadingView" class="loading-view hidden"><div class="loading-gem"></div><p>PREPARING YOUR SPACE</p></section><section id="authView" class="auth-wrap hidden"><div class="auth-card">
